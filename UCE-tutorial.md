@@ -270,6 +270,8 @@ Rename them all into .tree files by running this command:
 `$ for i in bootstrap*; do mv $i $i.tree; done`  
   
 Now we must create an individual control file for each .tree file. Therefore print the list of the 1000 .tree files into a textdocument and insert the information required for the control file after each tree-file name, resulting into something like this:  
+  
+(Note: You probably want to set the amount of independent runs (4th line in control file) to "1" when running all 1000 bootstrap files).  
 ***
 bootstrap000.tree  
 0  
@@ -321,8 +323,6 @@ topaza_43 1 a_a43
 0  
 etc...  
 ***  
-Note: You probably want to set the amount of independent runs (4th line in control file) to "1" when running all 1000 bootstrap files).  
-  
 And ready is your control-file block. Now split the block with the split command (split after 16 lines):  
   
 `$ split -a 3 -d -l 16 control_file_block.txt control`  
